@@ -1,0 +1,6 @@
+2026-04-06 10:15:32 | INFO    | AuthService     | LOGIN_SUCCESS   | User 'john_doe' logged in
+2026-04-06 10:16:01 | WARNING | PaymentService  | SLOW_RESPONSE   | Payment API response took 1200ms
+2026-04-06 10:16:45 | ERROR   | Database        | CONNECTION_FAIL | Could not connect to DB
+2026-04-06 10:17:10 | DEBUG   | CacheManager    | CACHE_HIT       | Key 'user_123' found in cache
+2026-04-06 10:18:02 | INFO    | AuthService     | LOGOUT          | User 'john_doe' logged out
+2026-04-06 10:19:30 | ERROR   | PaymentService  | PAYMENT_FAILED  | Transaction ID 98765 failed
