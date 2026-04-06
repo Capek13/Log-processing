@@ -1,0 +1,1 @@
+// co je výstupem ?  -> převod ze starého systému, který data ukaldal v CSV,json, xml do databaze.
