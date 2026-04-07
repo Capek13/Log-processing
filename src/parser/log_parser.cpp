@@ -1,4 +1,4 @@
-#include "log_parser.h";
+#include "log_parser.h"
 #include <fstream>
 
 std::vector<LogEntry> LogParser::ParseFile(const std::string &filename)
@@ -42,7 +42,21 @@ LogEntry LogParser::ParseLine(const std::string &line, std::string fileExpressio
 {
     if (fileExpression == ".log") {
         // [TIMESTAMP] | [LEVEL] | [SOURCE] | [EVENT] | [MESSAGE]
-        
+        std::string delim = " | ";
+        std::vector<std::string> tokens;
+        size_t pos = 0;
+        size_t lastPos = 0;
+        while ((pos = line.find(delim, lastPos)) != std::string::npos) {
+            tokens.push_back(line.substr(lastPos, pos - lastPos));
+            lastPos = pos + delim.length();
+        }
+        tokens.push_back(line.substr(lastPos));
+
+        if (tokens.size() != 5) {
+            throw std::runtime_error("Invalid log format: " + line);
+        }
+
+        return LogEntry(tokens[0],tokens[1], tokens[2], tokens[3], tokens[4]);
     }
         
 }

@@ -1,10 +1,10 @@
 #pragma once
-
 #include <string>
+#include <vector>
 
 struct LogEntry
 {
-    enum class LogType
+    enum LogType
     {
         INFO,
         WARNING,
@@ -19,12 +19,11 @@ struct LogEntry
     std::string event;
     std::string message;
 
-    LogEntry(std::string ts, LogType lvl , std::string src, std::string ev, std::string msg);
+    LogEntry(std::string ts, std::string lvl , std::string src, std::string ev, std::string msg);
     std::vector<std::string> GetLog();
-    std::string GetLogString();
+    std::string GetLogString() const;
     std::string GetTimestamp();
     std::string GetLevel();
-    std::string GetLevelString();
     std::string GetSource();
     std::string GetEvent();
     std::string GetMessage();
@@ -36,8 +35,8 @@ struct LogEntry
     int UpdateEvent(std::string newEvent);
     int UpdateMessage(std::string newMessage);
 
-    LogType StringToLevel(const std::string &levelStr);
-    std::string LevelToString(LogEntry::LogType level);
+    static LogType StringToLevel(const std::string &levelStr);
+    static std::string LevelToString(LogEntry::LogType level);
 };
 
 // add control for all inputs in functions.

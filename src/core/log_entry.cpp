@@ -1,19 +1,18 @@
 #include "log_entry.h"
 #include <string>
 
-LogEntry::LogEntry(std::string ts, LogType lvl, std::string src, std::string ev, std::string msg) 
+LogEntry::LogEntry(std::string ts, std::string lvl, std::string src, std::string ev, std::string msg)
     : timestamp(std::move(ts)),
-    level(lvl),
-    source(std::move(src)),
-    event(std::move(ev)),
-    message(std::move(msg))
-{};
+      level(std::move(StringToLevel(lvl))),
+      source(std::move(src)),
+      event(std::move(ev)),
+      message(std::move(msg)) {}
 
 std::vector<std::string> LogEntry::GetLog() {
     return {timestamp, LevelToString(level), source, event, message};
 }
 
-std::string LogEntry::GetLogString() {
+std::string LogEntry::GetLogString() const{
     return timestamp + " [" + LevelToString(level) + "] " + source + ": " + event + " - " + message;
 }
 std::string LogEntry::GetTimestamp() {
@@ -79,7 +78,7 @@ LogEntry::LogType LogEntry::StringToLevel(const std::string &levelStr)
     return LogEntry::LogType::UNKNOWN;
 }
 
-std::string LogEntry::LevelToString(LogEntry::LogType level) {
+std::string LogEntry::LevelToString(const LogEntry::LogType level) {
     switch (level) {
         case LogEntry::LogType::INFO: return "INFO";
         case LogEntry::LogType::WARNING: return "WARNING";

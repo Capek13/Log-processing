@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include <vector>
-#include "log_entry.h"
+#include "../core/log_entry.h"
 
 class LogParser
 {
@@ -12,3 +12,4 @@ public:
     static LogEntry ParseLine(const std::string &line, std::string fileExpression);
 };
 
+  
