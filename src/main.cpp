@@ -5,7 +5,7 @@
 #include <string>
 
 int  main(int argc, char* argv[]) {
-    std::string filename = "../data/example.log";
+    std::string filename = "data/test.log";
     std::vector<LogEntry> entries = LogParser::ParseFile(filename);
     for (size_t i = 0; i < entries.size(); ++i) {
             const LogEntry& entry = entries[i];

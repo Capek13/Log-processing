@@ -14,8 +14,10 @@ std::vector<LogEntry> LogParser::ParseFile(const std::string &filename)
         throw std::runtime_error("Could not open file: " + filename);
     }
     
-    unsigned int index = filename.find_last_of(".");
-    if (index != std::string::npos) {
+    // unsigned int index = filename.find_last_of(".");
+    std::string::size_type index = filename.find_last_of(".");
+    if (index != std::string::npos)
+    {
         fileExpression = filename.substr(index);
     } else {
         throw std::runtime_error("Invalid file name: " + filename);
@@ -58,5 +60,5 @@ LogEntry LogParser::ParseLine(const std::string &line, std::string fileExpressio
 
         return LogEntry(tokens[0],tokens[1], tokens[2], tokens[3], tokens[4]);
     }
-        
+    return LogEntry("","","","","");     
 }
