@@ -22,11 +22,11 @@ struct LogEntry
     LogEntry(std::string ts, std::string lvl , std::string src, std::string ev, std::string msg);
     std::vector<std::string> GetLog();
     std::string GetLogString() const;
-    std::string GetTimestamp();
-    std::string GetLevel();
-    std::string GetSource();
-    std::string GetEvent();
-    std::string GetMessage();
+    std::string GetTimestamp() const;
+    std::string GetLevel() const;
+    std::string GetSource() const;
+    std::string GetEvent() const;
+    std::string GetMessage() const;
 
     /* int Update(std::string newTs, std::string newLvl, std::string newSrc, std::string newEv, std::string newMsg);
     int UpdateTimestamp(std::string newTimestamp);

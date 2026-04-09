@@ -15,19 +15,19 @@ std::vector<std::string> LogEntry::GetLog() {
 std::string LogEntry::GetLogString() const{
     return timestamp + " [" + LevelToString(level) + "] " + source + ": " + event + " - " + message;
 }
-std::string LogEntry::GetTimestamp() {
+std::string LogEntry::GetTimestamp() const {
     return timestamp;
 }
-std::string LogEntry::GetLevel() {
+std::string LogEntry::GetLevel() const {
     return LevelToString(level);
 }
-std::string LogEntry::GetSource() {
+std::string LogEntry::GetSource() const {
     return source;
 }
-std::string LogEntry::GetEvent() {
+std::string LogEntry::GetEvent() const {
     return event;
 }
-std::string LogEntry::GetMessage() {
+std::string LogEntry::GetMessage() const {
     return message;
 }
 
