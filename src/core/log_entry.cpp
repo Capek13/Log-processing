@@ -31,7 +31,7 @@ std::string LogEntry::GetMessage() {
     return message;
 }
 
-int LogEntry::Update(std::string newTs, std::string newLvl, std::string newSrc, std::string newEv, std::string newMsg) {
+/* int LogEntry::Update(std::string newTs, std::string newLvl, std::string newSrc, std::string newEv, std::string newMsg) {
     timestamp = std::move(newTs);
     level = StringToLevel(newLvl);
     source = std::move(newSrc);
@@ -63,7 +63,7 @@ int LogEntry::UpdateEvent(std::string newEvent) {
 int LogEntry::UpdateMessage(std::string newMessage) {
     message = std::move(newMessage);
     return 0;
-}
+} */
 
 LogEntry::LogType LogEntry::StringToLevel(const std::string &levelStr)
 {

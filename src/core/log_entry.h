@@ -28,12 +28,12 @@ struct LogEntry
     std::string GetEvent();
     std::string GetMessage();
 
-    int Update(std::string newTs, std::string newLvl, std::string newSrc, std::string newEv, std::string newMsg);
+    /* int Update(std::string newTs, std::string newLvl, std::string newSrc, std::string newEv, std::string newMsg);
     int UpdateTimestamp(std::string newTimestamp);
     int UpdateLevel(std::string newLevel);
     int UpdateSource(std::string newSource);
     int UpdateEvent(std::string newEvent);
-    int UpdateMessage(std::string newMessage);
+    int UpdateMessage(std::string newMessage); */
 
     static LogType StringToLevel(const std::string &levelStr);
     static std::string LevelToString(LogEntry::LogType level);
